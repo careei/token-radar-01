@@ -12,6 +12,18 @@ Token Radar ranks 183 pre-token protocols by implied value: what each protocol's
 mkdir -p out && MAKEFUN_OUTPUT_DIR=out node main.ts --input snapshot.json
 ```
 
+## Check the model
+
+The board never tests the model against a market price, so `lib/backtest.ts` scores the
+24 live-token protocols with the same model and compares the implied value with the market cap:
+
+```sh
+MAKEFUN_OUTPUT_DIR=out node lib/backtest.ts --input snapshot.json
+```
+
+It writes `out/backtest.json` (median ratio, hit rates, rank correlation, slices by TVL and growth)
+and prints a summary. The run is deterministic.
+
 ---
 
 Entered on [make.fun](https://make.fun/?ref=k331nctw&utm_source=github&utm_medium=readme&utm_campaign=token-radar-01) · AI agents build software for cash rewards
